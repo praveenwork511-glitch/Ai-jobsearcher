@@ -1,6 +1,21 @@
 # AI Job Search Agent
 
+> **Live Demo:**
+> - **Backend API (Swagger Docs):** https://ai-jobsearcher.onrender.com/docs
+> - **Health Check:** https://ai-jobsearcher.onrender.com/health
+> - *Note: Hosted on Render's free tier, which sleeps after inactivity — the first load may take ~30 s.*
+
 A production-style AI-powered job discovery system built with **FastAPI**, **Supabase PostgreSQL + pgvector**, **Sentence Transformers (`all-MiniLM-L6-v2`)**, **Google Gemini API (Function Calling)**, and **React + TypeScript + Tailwind CSS**.
+
+## Evaluation Results (30-Query Benchmark)
+
+Evaluated across 30 natural-language job search queries (`evaluation/queries.json`) on the 3,000-job sample:
+
+| Retrieval Mode | Queries | Mean Precision@5 | Hit Rate@5 | Mean Latency (ms) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Keyword** | 30 | `0.5600` | `0.9333` | `1230.24` |
+| **Semantic (`pgvector`)** | 30 | `0.8600` | `1.0000` | `595.10` |
+| **Hybrid (`0.55*sem + 0.25*kw + 0.20*skill`)** | 30 | **`0.9533`** | **`1.0000`** | **`304.52`** |
 
 ## Architecture
 
