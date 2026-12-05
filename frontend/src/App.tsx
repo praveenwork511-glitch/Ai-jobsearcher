@@ -556,8 +556,11 @@ function HistoryPage({ user }: { user: User | null }) {
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
+  const [authModal, setAuthModal] = useState<"login" | "register" | null>(null);
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
   const navigate = useNavigate();
 
@@ -567,17 +570,32 @@ export default function App() {
     }
   }, []);
 
-  const handleAuth = async (isRegister: boolean) => {
+  const openAuthModal = (mode: "login" | "register") => {
     setAuthError("");
+    setAuthModal(mode);
+  };
+
+  const handleAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!authModal) return;
+    setAuthError("");
+    setAuthLoading(true);
     try {
-      const res = isRegister
-        ? await api.register(email, password)
-        : await api.login(email, password);
+      const res =
+        authModal === "register"
+          ? await api.register(email.trim(), password, fullName.trim() || undefined)
+          : await api.login(email.trim(), password);
       localStorage.setItem("access_token", res.access_token);
       setUser(res.user);
+      setAuthModal(null);
+      setEmail("");
+      setPassword("");
+      setFullName("");
       navigate("/search");
     } catch (err: unknown) {
       setAuthError(err instanceof Error ? err.message : "Authentication failed");
+    } finally {
+      setAuthLoading(false);
     }
   };
 
@@ -607,41 +625,29 @@ export default function App() {
           <div>
             {user ? (
               <div className="flex items-center gap-3 text-sm">
-                <span className="text-slate-700">{user.email}</span>
+                <span className="text-slate-700">{user.full_name || user.email}</span>
                 <button
                   onClick={() => {
                     localStorage.removeItem("access_token");
                     setUser(null);
                   }}
                   className="text-slate-500 hover:text-red-600"
+                  title="Sign out"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <input
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email"
-                  className="w-36 rounded border px-2 py-1 text-xs"
-                />
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password"
-                  className="w-28 rounded border px-2 py-1 text-xs"
-                />
                 <button
-                  onClick={() => handleAuth(false)}
-                  className="rounded bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white"
+                  onClick={() => openAuthModal("login")}
+                  className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
                 >
                   Login
                 </button>
                 <button
-                  onClick={() => handleAuth(true)}
-                  className="rounded border px-2.5 py-1 text-xs font-medium text-slate-700"
+                  onClick={() => openAuthModal("register")}
+                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   Register
                 </button>
@@ -649,12 +655,126 @@ export default function App() {
             )}
           </div>
         </div>
-        {authError && (
-          <div className="bg-red-50 px-4 py-1 text-center text-xs text-red-600">
-            {authError}
-          </div>
-        )}
       </header>
+
+      {authModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+          onClick={() => setAuthModal(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-bold text-slate-900">
+                {authModal === "login" ? "Welcome back" : "Create your account"}
+              </h2>
+              <button
+                onClick={() => setAuthModal(null)}
+                className="rounded-lg px-2 py-1 text-sm text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              {authModal === "login"
+                ? "Sign in to access your saved jobs, preferences, and AI Assistant."
+                : "Register to save jobs, set preferences, and chat with Gemini."}
+            </p>
+
+            <form onSubmit={handleAuth} className="mt-5 space-y-4">
+              {authModal === "register" && (
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Praveen Kumar"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-700">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-700">
+                  Password {authModal === "register" && "(min 8 characters)"}
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={authModal === "register" ? 8 : 1}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              {authError && (
+                <div className="rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-700">
+                  {authError}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+              >
+                {authLoading
+                  ? "Please wait..."
+                  : authModal === "login"
+                  ? "Sign In"
+                  : "Create Account"}
+              </button>
+            </form>
+
+            <div className="mt-4 text-center text-xs text-slate-500">
+              {authModal === "login" ? (
+                <>
+                  Don&apos;t have an account?{" "}
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal("register")}
+                    className="font-semibold text-indigo-600 hover:underline"
+                  >
+                    Register
+                  </button>
+                </>
+              ) : (
+                <>
+                  Already have an account?{" "}
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal("login")}
+                    className="font-semibold text-indigo-600 hover:underline"
+                  >
+                    Login
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="mx-auto max-w-6xl px-4 py-8">
         <Routes>
