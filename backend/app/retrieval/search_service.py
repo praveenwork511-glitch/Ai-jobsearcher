@@ -1,13 +1,17 @@
 """Semantic, keyword, and hybrid job search engine backed by pgvector."""
 
+import logging
+import os
 import re
 from functools import lru_cache
-from sentence_transformers import SentenceTransformer
+import httpx
 from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session, joinedload
 from app.core.config import get_settings
 from app.models.job import Job, JobSkill, Skill
 from app.schemas.job import CompanyOut, JobSummaryOut, SearchRequest
+
+logger = logging.getLogger(__name__)
 
 SEMANTIC_WEIGHT = 0.55
 KEYWORD_WEIGHT = 0.25
@@ -15,12 +19,32 @@ SKILL_WEIGHT = 0.20
 
 
 @lru_cache(maxsize=1)
-def get_embedding_model() -> SentenceTransformer:
+def get_embedding_model():
+    from sentence_transformers import SentenceTransformer
+
     settings = get_settings()
     return SentenceTransformer(settings.embedding_model_name)
 
 
-def encode_query(text: str) -> list[float]:
+def encode_query(text: str) -> list[float] | None:
+    """Encode query using HuggingFace Inference API in production (low RAM) or local model."""
+    settings = get_settings()
+    if settings.environment == "production" or os.getenv("RENDER"):
+        hf_url = "https://router.huggingface.co/hf-inference/models/sentence-transformers/all-MiniLM-L6-v2/pipeline/feature-extraction"
+        headers = {}
+        hf_token = os.getenv("HF_API_TOKEN")
+        if hf_token:
+            headers["Authorization"] = f"Bearer {hf_token}"
+        try:
+            resp = httpx.post(hf_url, json={"inputs": text}, headers=headers, timeout=10.0)
+            if resp.status_code == 200:
+                vec = resp.json()
+                if isinstance(vec, list) and len(vec) == settings.embedding_dim:
+                    return [float(x) for x in vec]
+        except Exception as exc:
+            logger.warning("HF Inference API failed, falling back to keyword: %s", exc)
+        return None
+
     model = get_embedding_model()
     vec = model.encode([text], normalize_embeddings=True, show_progress_bar=False)[0]
     return vec.tolist()
@@ -97,7 +121,14 @@ def search_jobs_in_db(db: Session, req: SearchRequest) -> tuple[list[JobSummaryO
     )
     base_stmt = _apply_filters(base_stmt, req)
 
-    if req.mode == "keyword":
+    effective_mode = req.mode
+    query_vec = None
+    if effective_mode != "keyword":
+        query_vec = encode_query(req.query)
+        if query_vec is None:
+            effective_mode = "keyword"
+
+    if effective_mode == "keyword":
         if query_tokens:
             kw_clauses = [
                 or_(Job.title.ilike(f"%{tok}%"), Job.description.ilike(f"%{tok}%"))
@@ -107,7 +138,6 @@ def search_jobs_in_db(db: Session, req: SearchRequest) -> tuple[list[JobSummaryO
         jobs = db.execute(base_stmt.limit(candidate_pool_size)).unique().scalars().all()
         raw_sem = [0.0] * len(jobs)
     else:
-        query_vec = encode_query(req.query)
         distance_expr = Job.embedding.cosine_distance(query_vec)
         stmt = (
             base_stmt.where(Job.embedding.is_not(None))
