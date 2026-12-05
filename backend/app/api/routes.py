@@ -233,7 +233,14 @@ def save_job(
     db.add(saved)
     db.commit()
     db.refresh(saved)
-    return SavedJobOut.model_validate(saved)
+    return SavedJobOut(
+        id=saved.id,
+        user_id=saved.user_id,
+        job_id=saved.job_id,
+        notes=saved.notes,
+        created_at=saved.created_at,
+        job=None,
+    )
 
 
 @router.get("/saved-jobs/{user_id}", response_model=list[SavedJobOut], tags=["Saved Jobs"])
