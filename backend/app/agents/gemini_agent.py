@@ -42,14 +42,15 @@ def run_gemini_agent(
 
     def search_jobs(
         query: str,
-        location: str = "",
-        skills: str = "",
-        experience_level: str = "",
-        employment_type: str = "",
-        remote_preference: str = "",
-        limit: int = 5,
+        location: str,
+        skills: str,
+        experience_level: str,
+        employment_type: str,
+        remote_preference: str,
+        limit: int,
     ) -> dict[str, Any]:
         """Search jobs in the database using hybrid semantic + keyword + skill matching.
+        Pass empty string '' for any unused text filter, and 5 for default limit.
         skills: comma-separated skill names (e.g. 'Python, FastAPI').
         """
         tool_calls_made.append("search_jobs")
@@ -106,13 +107,13 @@ def run_gemini_agent(
         }
 
     def save_preference(
-        preferred_roles: str = "",
-        preferred_skills: str = "",
-        preferred_location: str = "",
-        remote_preference: str = "",
-        experience_level: str = "",
+        preferred_roles: str,
+        preferred_skills: str,
+        preferred_location: str,
+        remote_preference: str,
+        experience_level: str,
     ) -> dict[str, Any]:
-        """Save the authenticated user's job search preferences (comma-separated roles/skills)."""
+        """Save the authenticated user's job search preferences (comma-separated roles/skills, or '' if unspecified)."""
         tool_calls_made.append("save_preference")
         pref = db.execute(
             select(UserPreference).where(UserPreference.user_id == current_user.id)
