@@ -1,0 +1,91 @@
+mode,query_id,query,precision_at_5,hit_rate_at_5,latency_ms
+keyword,1,Python backend developer FastAPI PostgreSQL,0.8,1.0,10833.74
+keyword,2,Software engineering internship remote,0.8,1.0,2892.6
+keyword,3,AI machine learning engineer LLM,0.2,1.0,1909.45
+keyword,4,Data analyst SQL Tableau Power BI,1.0,1.0,2102.41
+keyword,5,Cloud engineer AWS Kubernetes Terraform,1.0,1.0,2805.23
+keyword,6,Frontend React TypeScript developer,0.4,1.0,2334.92
+keyword,7,Full stack developer Node.js React,1.0,1.0,1536.24
+keyword,8,DevOps engineer CI/CD Docker,0.4,1.0,1163.58
+keyword,9,Entry level software developer Java,0.6,1.0,1144.36
+keyword,10,Product manager SaaS B2B,0.2,1.0,794.44
+keyword,11,Cybersecurity analyst SOC,0.8,1.0,599.9
+keyword,12,Data engineer Spark Airflow Python,0.8,1.0,601.23
+keyword,13,Mobile developer iOS Swift,0.6,1.0,586.23
+keyword,14,Android developer Kotlin,0.4,1.0,607.78
+keyword,15,QA automation engineer Selenium Playwright,0.8,1.0,419.19
+keyword,16,UX UI designer Figma,0.4,1.0,499.51
+keyword,17,Business analyst agile requirements,0.6,1.0,675.08
+keyword,18,Technical project manager Scrum,0.2,1.0,442.69
+keyword,19,Site reliability engineer Linux monitoring,0.6,1.0,490.12
+keyword,20,Database administrator PostgreSQL SQL Server,0.6,1.0,438.02
+keyword,21,Machine learning internship Python PyTorch,0.4,1.0,453.79
+keyword,22,Sales engineer SaaS technical,0.6,1.0,404.79
+keyword,23,Financial analyst Excel modeling,0.8,1.0,508.3
+keyword,24,Marketing analytics digital campaign,0.4,1.0,421.04
+keyword,25,HR recruiter talent acquisition,0.0,0.0,397.93
+keyword,26,Supply chain analyst logistics,0.8,1.0,524.39
+keyword,27,Healthcare data analyst clinical,0.4,1.0,250.16
+keyword,28,Customer success manager enterprise,0.2,1.0,389.85
+keyword,29,Research scientist NLP deep learning,0.0,0.0,412.04
+keyword,30,Solutions architect cloud enterprise,1.0,1.0,268.19
+semantic,1,Python backend developer FastAPI PostgreSQL,1.0,1.0,6245.62
+semantic,2,Software engineering internship remote,0.4,1.0,638.0
+semantic,3,AI machine learning engineer LLM,1.0,1.0,370.37
+semantic,4,Data analyst SQL Tableau Power BI,1.0,1.0,288.57
+semantic,5,Cloud engineer AWS Kubernetes Terraform,1.0,1.0,260.02
+semantic,6,Frontend React TypeScript developer,1.0,1.0,426.51
+semantic,7,Full stack developer Node.js React,1.0,1.0,243.52
+semantic,8,DevOps engineer CI/CD Docker,1.0,1.0,246.14
+semantic,9,Entry level software developer Java,1.0,1.0,259.46
+semantic,10,Product manager SaaS B2B,0.6,1.0,268.05
+semantic,11,Cybersecurity analyst SOC,0.8,1.0,251.1
+semantic,12,Data engineer Spark Airflow Python,1.0,1.0,270.11
+semantic,13,Mobile developer iOS Swift,0.4,1.0,279.79
+semantic,14,Android developer Kotlin,1.0,1.0,267.32
+semantic,15,QA automation engineer Selenium Playwright,0.8,1.0,492.95
+semantic,16,UX UI designer Figma,1.0,1.0,1123.73
+semantic,17,Business analyst agile requirements,1.0,1.0,595.32
+semantic,18,Technical project manager Scrum,0.8,1.0,431.91
+semantic,19,Site reliability engineer Linux monitoring,1.0,1.0,444.51
+semantic,20,Database administrator PostgreSQL SQL Server,0.6,1.0,400.68
+semantic,21,Machine learning internship Python PyTorch,0.8,1.0,436.33
+semantic,22,Sales engineer SaaS technical,0.6,1.0,426.47
+semantic,23,Financial analyst Excel modeling,1.0,1.0,412.49
+semantic,24,Marketing analytics digital campaign,1.0,1.0,415.17
+semantic,25,HR recruiter talent acquisition,1.0,1.0,400.66
+semantic,26,Supply chain analyst logistics,0.6,1.0,421.64
+semantic,27,Healthcare data analyst clinical,0.8,1.0,239.79
+semantic,28,Customer success manager enterprise,1.0,1.0,418.34
+semantic,29,Research scientist NLP deep learning,0.6,1.0,443.77
+semantic,30,Solutions architect cloud enterprise,1.0,1.0,434.51
+hybrid,1,Python backend developer FastAPI PostgreSQL,1.0,1.0,248.06
+hybrid,2,Software engineering internship remote,1.0,1.0,419.26
+hybrid,3,AI machine learning engineer LLM,1.0,1.0,439.45
+hybrid,4,Data analyst SQL Tableau Power BI,1.0,1.0,249.46
+hybrid,5,Cloud engineer AWS Kubernetes Terraform,1.0,1.0,275.02
+hybrid,6,Frontend React TypeScript developer,1.0,1.0,252.58
+hybrid,7,Full stack developer Node.js React,1.0,1.0,265.15
+hybrid,8,DevOps engineer CI/CD Docker,1.0,1.0,238.38
+hybrid,9,Entry level software developer Java,1.0,1.0,242.49
+hybrid,10,Product manager SaaS B2B,1.0,1.0,417.97
+hybrid,11,Cybersecurity analyst SOC,1.0,1.0,260.37
+hybrid,12,Data engineer Spark Airflow Python,1.0,1.0,260.21
+hybrid,13,Mobile developer iOS Swift,0.6,1.0,274.85
+hybrid,14,Android developer Kotlin,1.0,1.0,412.61
+hybrid,15,QA automation engineer Selenium Playwright,0.8,1.0,289.88
+hybrid,16,UX UI designer Figma,1.0,1.0,462.0
+hybrid,17,Business analyst agile requirements,1.0,1.0,290.71
+hybrid,18,Technical project manager Scrum,1.0,1.0,256.98
+hybrid,19,Site reliability engineer Linux monitoring,1.0,1.0,249.43
+hybrid,20,Database administrator PostgreSQL SQL Server,1.0,1.0,256.08
+hybrid,21,Machine learning internship Python PyTorch,1.0,1.0,412.88
+hybrid,22,Sales engineer SaaS technical,0.8,1.0,276.13
+hybrid,23,Financial analyst Excel modeling,1.0,1.0,252.82
+hybrid,24,Marketing analytics digital campaign,1.0,1.0,427.66
+hybrid,25,HR recruiter talent acquisition,1.0,1.0,260.95
+hybrid,26,Supply chain analyst logistics,0.6,1.0,257.88
+hybrid,27,Healthcare data analyst clinical,0.8,1.0,290.44
+hybrid,28,Customer success manager enterprise,1.0,1.0,329.76
+hybrid,29,Research scientist NLP deep learning,1.0,1.0,313.25
+hybrid,30,Solutions architect cloud enterprise,1.0,1.0,252.81

@@ -1,0 +1,39 @@
+{
+  "raw_counts": {
+    "postings": 123849,
+    "companies": 24473,
+    "job_skills": 213768,
+    "skills_map": 35
+  },
+  "processed_counts": {
+    "companies": 24472,
+    "skills": 35,
+    "jobs": 122099,
+    "job_skills": 203121
+  },
+  "sample_counts": {
+    "companies": 2010,
+    "skills": 35,
+    "jobs": 3000,
+    "job_skills": 5053
+  },
+  "sample_work_types": {
+    "Full-time": 2396,
+    "Contract": 294,
+    "Part-time": 233,
+    "Temporary": 29,
+    "Internship": 23,
+    "Volunteer": 14,
+    "Other": 11
+  },
+  "sample_experience_levels": {
+    "Mid-Senior level": 1005,
+    "Entry level": 946,
+    "Not Specified": 638,
+    "Associate": 242,
+    "Director": 97,
+    "Internship": 37,
+    "Executive": 35
+  },
+  "sample_remote_count": 347
+}

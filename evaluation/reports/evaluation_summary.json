@@ -1,0 +1,20 @@
+{
+  "keyword": {
+    "num_queries": 30,
+    "mean_precision_at_5": 0.56,
+    "hit_rate_at_5": 0.9333,
+    "mean_latency_ms": 1230.24
+  },
+  "semantic": {
+    "num_queries": 30,
+    "mean_precision_at_5": 0.86,
+    "hit_rate_at_5": 1.0,
+    "mean_latency_ms": 595.1
+  },
+  "hybrid": {
+    "num_queries": 30,
+    "mean_precision_at_5": 0.9533,
+    "hit_rate_at_5": 1.0,
+    "mean_latency_ms": 304.52
+  }
+}

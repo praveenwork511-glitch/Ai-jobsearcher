@@ -1,0 +1,15 @@
+{
+  "data_dir": "data\\sample",
+  "inserted": {
+    "companies": -5,
+    "skills": -1,
+    "jobs": -6,
+    "job_skills": -11
+  },
+  "source_rows": {
+    "companies": 2010,
+    "skills": 35,
+    "jobs": 3000,
+    "job_skills": 5053
+  }
+}
