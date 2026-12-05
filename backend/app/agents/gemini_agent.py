@@ -42,23 +42,26 @@ def run_gemini_agent(
 
     def search_jobs(
         query: str,
-        location: str | None = None,
-        skills: list[str] | None = None,
-        experience_level: str | None = None,
-        employment_type: str | None = None,
-        remote_preference: str | None = None,
+        location: str = "",
+        skills: str = "",
+        experience_level: str = "",
+        employment_type: str = "",
+        remote_preference: str = "",
         limit: int = 5,
     ) -> dict[str, Any]:
-        """Search jobs in the database using hybrid semantic + keyword + skill matching."""
+        """Search jobs in the database using hybrid semantic + keyword + skill matching.
+        skills: comma-separated skill names (e.g. 'Python, FastAPI').
+        """
         tool_calls_made.append("search_jobs")
         safe_remote = remote_preference if remote_preference in ("remote", "onsite", "any") else None
         safe_limit = max(1, min(int(limit), 20))
+        skill_list = [s.strip() for s in skills.split(",") if s.strip()] if skills else []
         search_req = SearchRequest(
             query=query,
-            location=location,
-            skills=skills or [],
-            experience_level=experience_level,
-            employment_type=employment_type,
+            location=location or None,
+            skills=skill_list,
+            experience_level=experience_level or None,
+            employment_type=employment_type or None,
             remote_preference=safe_remote,
             mode="hybrid",
             limit=safe_limit,
@@ -103,13 +106,13 @@ def run_gemini_agent(
         }
 
     def save_preference(
-        preferred_roles: list[str] | None = None,
-        preferred_skills: list[str] | None = None,
-        preferred_location: str | None = None,
-        remote_preference: str | None = None,
-        experience_level: str | None = None,
+        preferred_roles: str = "",
+        preferred_skills: str = "",
+        preferred_location: str = "",
+        remote_preference: str = "",
+        experience_level: str = "",
     ) -> dict[str, Any]:
-        """Save the authenticated user's job search preferences."""
+        """Save the authenticated user's job search preferences (comma-separated roles/skills)."""
         tool_calls_made.append("save_preference")
         pref = db.execute(
             select(UserPreference).where(UserPreference.user_id == current_user.id)
@@ -117,15 +120,15 @@ def run_gemini_agent(
         if pref is None:
             pref = UserPreference(user_id=current_user.id)
             db.add(pref)
-        if preferred_roles is not None:
-            pref.preferred_roles = preferred_roles
-        if preferred_skills is not None:
-            pref.preferred_skills = preferred_skills
-        if preferred_location is not None:
+        if preferred_roles:
+            pref.preferred_roles = [r.strip() for r in preferred_roles.split(",") if r.strip()]
+        if preferred_skills:
+            pref.preferred_skills = [s.strip() for s in preferred_skills.split(",") if s.strip()]
+        if preferred_location:
             pref.preferred_location = preferred_location
-        if remote_preference is not None:
+        if remote_preference:
             pref.remote_preference = remote_preference
-        if experience_level is not None:
+        if experience_level:
             pref.experience_level = experience_level
         db.commit()
         return {"status": "saved", "user_id": current_user.id}
